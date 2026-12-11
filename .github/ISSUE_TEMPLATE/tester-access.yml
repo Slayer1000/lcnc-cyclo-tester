@@ -1,0 +1,37 @@
+name: Request tester access / Tester-Zugang anfragen
+description: Send the key from the install script to get access to LCNC-Cyclo. / Schlüssel aus dem Installationsskript schicken, um Zugang zu LCNC-Cyclo zu bekommen.
+title: "Tester access: "
+labels: ["tester-access"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste the line the script printed (starts with `ssh-ed25519`). It is only the public part of the key, so it is safe to post here. Once access is unlocked you'll get a reply in this issue, then press Enter in the script or run it again.
+
+        Füg die Zeile ein, die das Skript angezeigt hat (beginnt mit `ssh-ed25519`). Das ist nur der öffentliche Teil des Schlüssels, den kann man hier ruhig posten. Nach der Freischaltung gibt es hier eine Antwort, dann im Skript Enter drücken oder es noch einmal starten.
+  - type: textarea
+    id: key
+    attributes:
+      label: Key / Schlüssel
+      description: One line starting with ssh-ed25519 / Eine Zeile, beginnt mit ssh-ed25519
+      placeholder: ssh-ed25519 AAAA... lcnc-cyclo-tester user@host
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Debian 13 (native)
+        - Debian 13 (WSL2 on Windows)
+        - Other / Anderes
+    validations:
+      required: true
+  - type: textarea
+    id: machine
+    attributes:
+      label: Machine (optional) / Maschine (optional)
+      description: What do you want to test with? Kinematics, axes, control hardware … / Womit willst du testen? Kinematik, Achsen, Steuerungshardware …
+    validations:
+      required: false
